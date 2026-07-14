@@ -32,6 +32,10 @@ def test_photo_creates_session_and_control_streams(tmp_path):
     assert updated.status_code == 200
     assert updated.json()["control"]["expression"] == "happy"
 
+    deleted = client.delete(f"/v1/sessions/{session['session_id']}")
+    assert deleted.status_code == 204
+    assert not list(tmp_path.glob("*.webp"))
+
 
 def test_photo_requires_explicit_consent(tmp_path):
     client = TestClient(create_app(tmp_path))

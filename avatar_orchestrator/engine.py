@@ -53,3 +53,10 @@ class AvatarAssetService:
         }
         (self.storage_dir / f"{avatar_id}.json").write_text(json.dumps(manifest), encoding="utf-8")
         return avatar_id, f"/assets/{source_path.name}"
+
+    def delete(self, asset_url: str) -> None:
+        """Purge the portrait and its manifest when a session is deleted."""
+        asset_name = Path(asset_url).name
+        asset_id = Path(asset_name).stem
+        (self.storage_dir / asset_name).unlink(missing_ok=True)
+        (self.storage_dir / f"{asset_id}.json").unlink(missing_ok=True)

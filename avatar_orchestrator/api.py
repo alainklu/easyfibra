@@ -85,6 +85,16 @@ def create_app(storage_dir: Path | None = None) -> FastAPI:
         # The caller owns the biometric vault; only its opaque reference crosses this API.
         return None
 
+    @app.delete("/v1/sessions/{session_id}", status_code=204)
+    async def delete_session(session_id: str):
+        async with hub.lock:
+            session = hub.sessions.pop(session_id, None)
+            hub.clients.pop(session_id, None)
+        if not session:
+            raise HTTPException(404, "Sessione avatar non trovata.")
+        assets.delete(session.avatar_asset_url)
+        return None
+
     @app.post("/v1/sessions/{session_id}/speak")
     async def speak(session_id: str, request: SpeakRequest):
         if session_id not in hub.sessions:

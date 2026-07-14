@@ -36,6 +36,7 @@ volume cifrato, policy di retention e consenso prima di un impiego reale.
 4. `POST /v1/sessions/{id}/speak` restituisce il WAV Piper e le cue visema.
 5. `POST /v1/sessions/{id}/biometric-binding` collega unicamente una `subject_reference`
    già gestita dal vault biometrico.
+6. `DELETE /v1/sessions/{id}` rimuove sessione, ritratto e manifest locale.
 
 Per Unity si può pubblicare `control.model_dump()` con
 `avatar_orchestrator.zmq_bridge.ZeroMQPublisher`; il topic è `avatar.control`.
