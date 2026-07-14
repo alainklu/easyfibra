@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humanoid-avatar"
+version = "0.1.0"
+description = "Modulo avatar 3D open-source per umanoide interattivo (GAGAvatar + Wav2Lip + ZeroMQ)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyzmq>=25.1.0",
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+    "mediapipe>=0.10.9",
+    "pyyaml>=6.0",
+    "pydantic>=2.5.0",
+    "pillow>=10.0.0",
+    "soundfile>=0.12.1",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+tts = ["pyttsx3>=2.90"]
+lip-sync = ["wyn-wav2lip>=0.1.0"]
+gpu = ["torch>=2.1.0", "torchvision>=0.16.0"]
+dev = ["pytest>=7.4.0", "pytest-asyncio>=0.23.0"]
+
+[project.scripts]
+humanoid-orchestrator = "orchestrator.main:main"
+humanoid-avatar = "modules.avatar.service:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["orchestrator*", "modules*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

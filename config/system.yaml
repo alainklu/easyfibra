@@ -1,0 +1,78 @@
+# Configurazione sistema umanoide interattivo
+# Target: Ubuntu x86, monitor 40", stack 100% open-source
+
+orchestrator:
+  log_level: INFO
+  control_endpoint: "tcp://127.0.0.1:5555"   # REQ/REP comandi
+  event_bus_endpoint: "tcp://127.0.0.1:5556" # PUB/SUB eventi
+
+display:
+  # Monitor 40" — tipicamente 4K o Full HD in kiosk mode
+  width: 3840
+  height: 2160
+  fullscreen: true
+  fps_target: 30
+
+camera:
+  device_id: 0
+  width: 1280
+  height: 720
+  fps: 30
+
+modules:
+  avatar:
+    enabled: true
+    engine: gagavatar          # gagavatar | splatting_avatar | fallback_2d
+    gagavatar:
+      repo_path: "${HOME}/GAGAvatar"
+      model_path: "${HOME}/GAGAvatar/assets/GAGAvatar.pt"
+      device: cuda             # cuda | cpu (cpu molto lento)
+      focal_length: 12.0
+    splatting_avatar:
+      repo_path: "${HOME}/SplattingAvatar"
+    lip_sync:
+      engine: wav2lip          # wav2lip | none
+      quality: improved        # fast | improved | enhanced
+      package: wyn-wav2lip
+    face_tracking:
+      enabled: true
+      min_detection_confidence: 0.7
+      min_tracking_confidence: 0.5
+    eye_tracking:
+      enabled: true
+      gaze_smoothing: 0.3
+    zmq:
+      subscribe:
+        - tts.audio
+        - biometric.face
+        - biometric.identified
+      publish:
+        - avatar.frame
+        - avatar.status
+
+  tts:
+    enabled: true
+    engine: pyttsx3            # pyttsx3 | coqui (opzionale)
+  zmq:
+    publish:
+      - tts.audio
+      - tts.phonemes
+
+  biometrics:
+    enabled: true
+    face_recognition: true
+    liveness_check: false
+    zmq:
+      publish:
+        - biometric.face
+        - biometric.identified
+
+  unity:
+    enabled: false
+    zmq_endpoint: "tcp://127.0.0.1:5570"
+
+paths:
+  data_dir: "./data"
+  avatars_dir: "./data/avatars"
+  audio_dir: "./data/audio"
+  cache_dir: "./data/cache"

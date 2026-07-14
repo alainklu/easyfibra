@@ -1,0 +1,10 @@
+# Dati runtime (avatar, audio, cache) — non versionare contenuti
+data/
+*.wav
+*.pt
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
