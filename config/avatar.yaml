@@ -1,0 +1,47 @@
+# Configurazione del modulo avatar per il totem (monitor 40", Ubuntu x86_64).
+# Tutti i campi sono opzionali: i valori mancanti usano i default del codice.
+
+display:
+  width: 1920
+  height: 1080
+  fullscreen: true
+  monitor_index: 0
+  target_fps: 30
+  window_title: "Avatar"
+  background_color: [16, 16, 24]
+
+generation:
+  backend: gagavatar          # gagavatar | billboard
+  gagavatar_repo: third_party/GAGAvatar
+  checkpoint_path: models/gagavatar/GAGAvatar.pt
+  device: cuda
+  image_size: 512
+  output_dir: data/avatars
+
+animation:
+  face_tracking: true
+  camera_index: 0
+  tracking_fps: 30
+  follow_person: true          # la testa segue la persona davanti al totem
+  eye_tracking: true           # lo sguardo segue la persona
+  idle_motion: true            # blink + micro-movimenti a riposo
+  blink_interval_s: 4.0
+  expression_smoothing: 0.35
+  max_head_yaw_deg: 35.0
+  max_head_pitch_deg: 20.0
+
+lipsync:
+  backend: visemes             # visemes (real-time) | wav2lip (offline)
+  sample_rate: 16000
+  frame_ms: 40
+  gain: 1.6
+  wav2lip_checkpoint: models/wav2lip/wav2lip_gan.pth
+  wav2lip_device: cuda
+
+comm:
+  command_bind: tcp://127.0.0.1:5590   # REP: comandi dall'orchestratore
+  event_bind: tcp://127.0.0.1:5591     # PUB: eventi (persona, parlato, stato)
+  audio_bind: tcp://127.0.0.1:5592     # PULL: stream PCM dal TTS
+  state_publish_hz: 10.0
+
+log_level: INFO

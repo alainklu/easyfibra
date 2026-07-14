@@ -1,0 +1,17 @@
+# Dipendenze del modulo avatar (tutte open-source).
+# PyTorch si installa a parte con l'index CUDA/CPU corretto: vedi scripts/install.sh
+
+numpy>=1.24
+opencv-python>=4.8
+pyzmq>=25.0
+PyYAML>=6.0
+
+# Tracking facciale (Apache-2.0). Facoltativo: senza, il tracking degrada
+# al rilevamento volto OpenCV (niente mirroring espressioni).
+mediapipe>=0.10
+
+# Riproduzione audio locale dal TTSBridge (facoltativa).
+sounddevice>=0.4
+
+# Test
+pytest>=7.0
