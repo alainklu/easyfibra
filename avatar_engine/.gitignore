@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Asset generati a runtime (avatar, checkpoint scaricati, video demo)
+avatar_assets/
+third_party/
+*.task
+*.pth
+*.mp4
+!config.example.json

@@ -1,0 +1,29 @@
+# Unit systemd di esempio per eseguire avatar-engine come servizio all'avvio
+# del sistema Ubuntu del kiosk/umanoide.
+#
+# Installazione:
+#   sudo cp scripts/avatar-engine.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now avatar-engine
+#
+# Adattare User, WorkingDirectory, ExecStart e Environment al proprio setup
+# (percorso del virtualenv, file di configurazione, display X11 per il
+# renderer Unity/OpenGL se in esecuzione sulla stessa macchina).
+
+[Unit]
+Description=Avatar Engine - modulo avatar 3D per umanoide interattivo
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=avatar
+WorkingDirectory=/opt/avatar-engine
+Environment=DISPLAY=:0
+Environment=AVATAR_ENGINE_FACE_LANDMARKER_MODEL=/opt/avatar-engine/models/face_landmarker.task
+ExecStart=/opt/avatar-engine/.venv/bin/avatar-engine --config /opt/avatar-engine/config.json run
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

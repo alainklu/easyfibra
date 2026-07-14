@@ -1,0 +1,14 @@
+# Dipendenze "pesanti" per i backend di generazione avatar 3D e lipsync offline
+# ad alta qualita'. Richiedono una GPU NVIDIA con CUDA per prestazioni real-time
+# (CPU-only e' possibile ma molto piu' lento, vedi docs/ARCHITECTURE.md).
+#
+# GAGAvatar e SplattingAvatar NON sono pacchetti PyPI: vanno clonati e installati
+# tramite scripts/setup_gagavatar.sh e scripts/setup_splattingavatar.sh.
+# Wav2Lip idem tramite scripts/setup_wav2lip.sh.
+
+torch>=2.1
+torchvision>=0.16
+einops>=0.7
+lpips>=0.1.4
+face-alignment>=1.4.1
+librosa>=0.10

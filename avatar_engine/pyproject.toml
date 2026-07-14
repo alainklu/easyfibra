@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avatar-engine"
+version = "0.1.0"
+description = "Modulo avatar 3D real-time (Gaussian Splatting + Wav2Lip) per umanoidi interattivi"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Avatar Engine Contributors" }]
+keywords = ["avatar", "gaussian-splatting", "wav2lip", "zeromq", "humanoid", "hri"]
+
+dependencies = [
+  "numpy>=1.26",
+  "pyzmq>=25.1",
+  "pydantic>=2.4",
+]
+
+[project.optional-dependencies]
+# Cattura video / vision (head-pose, gaze, face crop). Non richiesto per i test unitari.
+vision = [
+  "opencv-python-headless>=4.9",
+  "mediapipe>=0.10.14",
+]
+# Audio per il fallback lipsync in tempo reale basato su ampiezza/energia.
+audio = [
+  "sounddevice>=0.4.6",
+]
+# Backend "pesanti" opzionali per generazione avatar 3D e lipsync offline ad alta qualità.
+# Questi pacchetti non sono pubblicati su PyPI: si installano dai rispettivi repository
+# tramite gli script in scripts/. Qui sono elencate solo le dipendenze runtime comuni.
+heavy = [
+  "torch>=2.1",
+  "torchvision>=0.16",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+avatar-engine = "avatar_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["avatar_engine*"]
+
+[tool.setuptools.package-data]
+"avatar_engine.data" = ["*.xml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
