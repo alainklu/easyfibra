@@ -1,0 +1,15 @@
+# Core (Ubuntu x86, Python >= 3.10)
+numpy>=1.24
+opencv-python-headless>=4.8
+pyzmq>=25.0
+pyyaml>=6.0
+pillow>=10.0
+
+# Dev / test
+pytest>=7.4
+
+# Optional GPU stack (install separately on the kiosk machine):
+# torch>=2.0
+# lipsync>=0.1
+# GAGAvatar: clone https://github.com/xg-chu/GAGAvatar (MIT)
+# GAGAvatar_track: https://github.com/xg-chu/GAGAvatar_track

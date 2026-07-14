@@ -1,0 +1,50 @@
+# Configurazione modulo avatar — kiosk Ubuntu x86, monitor 40"
+avatar:
+  backend: mock  # mock | gagavatar
+  identity_dir: assets/avatars
+  default_fps: 30
+  render_width: 1920
+  render_height: 1080
+  fullscreen: true
+  monitor_hint_inches: 40
+
+gagavatar:
+  # Path assoluti sul kiosk dopo il clone ufficiale
+  repo_path: /opt/GAGAvatar
+  checkpoint: /opt/GAGAvatar/assets/GAGAvatar.pt
+  track_repo_path: /opt/GAGAvatar_track
+  device: cuda  # cuda | cpu
+  image_size: 512
+
+lipsync:
+  enabled: true
+  backend: mock  # mock | lipsync | wyn_wav2lip
+  quality: Fast  # Fast | Improved | Enhanced
+  device: cuda
+  checkpoint: weights/wav2lip.pth
+  cache_dir: .cache/lipsync
+
+tracking:
+  eye_enabled: true
+  drive_from_camera: true
+  camera_index: 0
+  # MediaPipe/FLAME tracking alimenta expression + gaze
+  expression_smoothing: 0.35
+  gaze_smoothing: 0.45
+
+ipc:
+  # ZeroMQ — orchestratore Python
+  bind_address: "tcp://127.0.0.1:5555"
+  pub_address: "tcp://127.0.0.1:5556"
+  topic: avatar
+
+biometric:
+  # Eventi in ingresso dall'orchestratore biometrico
+  on_identity_match: create_or_load_avatar
+  photo_field: face_crop_path
+
+tts:
+  # Audio TTS → lip-sync in tempo reale / near-real-time
+  on_speech_start: lipsync_stream
+  on_speech_end: idle_expression
+  audio_sample_rate: 16000
